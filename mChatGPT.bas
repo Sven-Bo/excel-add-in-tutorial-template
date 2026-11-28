@@ -8,6 +8,7 @@ Option Explicit
 '##
 '##  Updated: November 2026 (text-davinci-003 and the "completions" endpoint were shut down
 '##           by OpenAI, so the script now uses the "chat/completions" endpoint)
+'##           The ribbon callback has its "control As IRibbonControl" parameter again.
 '##
 '##  Description: This VBA script uses the OpenAI API endpoint "chat/completions" to generate
 '##               a text completion based on the selected cell and displays the result in a
@@ -40,7 +41,10 @@ Const REASONING_EFFORT As String = "low"
 Const OUTPUT_WORKSHEET As String = "Result"
 
 
-Sub OpenAI_Completion()
+' Ribbon callback: the "Ask AI" button in the ribbon XML calls this macro with
+' onAction="OpenAI_Completion". Excel passes the clicked button to every onAction
+' callback, so the macro needs the "control As IRibbonControl" parameter.
+Sub OpenAI_Completion(control As IRibbonControl)
 
     #If Mac Then
 10            MsgBox "This macro only works on Windows. It is not compatible with macOS.", _

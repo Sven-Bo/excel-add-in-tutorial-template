@@ -14,6 +14,8 @@ By the end of this tutorial, you'll have a custom Excel add-in that can help boo
 [![YouTube Video](https://img.youtube.com/vi/avdVI14AxzM/0.jpg)](https://youtu.be/avdVI14AxzM)
 
 > **Updated November 2026:** The "Ask AI" button in the video calls OpenAI's `text-davinci-003` model through the `completions` endpoint. OpenAI shut both down in January 2024, so `mChatGPT.bas` now uses the Chat Completions endpoint with the `gpt-6-luna` model. The model name is the `MODEL` constant at the top of the module ([list of current models](https://developers.openai.com/api/docs/models)). The macro name `OpenAI_Completion` did not change, so the ribbon XML below still works. If the module in `CodingIsFun.xlsm` still shows `text-davinci-003` in the VBA editor, delete it and import the updated `mChatGPT.bas`.
+>
+> Also fixed: the first November 2026 version of `mChatGPT.bas` declared `Sub OpenAI_Completion()` without a parameter, so the ribbon button failed with "Wrong number of arguments or invalid property assignment". Excel calls every button `onAction` macro with the clicked control, so the macro is `Sub OpenAI_Completion(control As IRibbonControl)` again, like `IfErrorBlank` and `IfErrorZero` ([callback signatures](https://learn.microsoft.com/en-us/previous-versions/office/developer/office-2007/aa722523(v=office.12))). To run it without the ribbon, call it from another macro with `OpenAI_Completion Nothing`. The `mChatGPT` module inside `CodingIsFun.xlsm` already has the parameter; re-import `mChatGPT.bas` there to get the new model.
 
 ## Reference
 The following website will be used as a reference in this tutorial:<br/>
